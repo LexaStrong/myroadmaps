@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Automation Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#07050f;--surface:#0e0a1a;--panel:#120d20;--accent:#a259ff;--accent2:#7c3aed;--soft:#c084fc;--text:#ddd0f5;--muted:#5a4a7a;--border:rgba(162,89,255,0.13);}
+  *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-size:15px;line-height:1.65;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--border);background:rgba(7,5,15,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
+  .topbar-brand{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.1em;}
+  .topbar-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);}
+
+  .hero{padding:76px 40px 64px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .hero-orb{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(162,89,255,0.08) 0%,transparent 70%);pointer-events:none;}
+  .hero-orb2{position:absolute;right:100px;top:30%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(192,132,252,0.06) 0%,transparent 70%);pointer-events:none;}
+
+  .tag-row{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+  .tag-pill{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;padding:4px 14px;border-radius:20px;color:var(--accent);border:1px solid rgba(162,89,255,0.3);background:rgba(162,89,255,0.06);}
+
+  h1{font-family:'Outfit',sans-serif;font-weight:900;font-size:clamp(54px,9vw,115px);line-height:0.9;letter-spacing:-0.03em;color:#fff;position:relative;z-index:2;}
+  h1 em{display:block;color:var(--accent);font-style:normal;}
+
+  .hero-sub{font-size:15px;color:var(--muted);max-width:500px;margin-top:22px;font-weight:300;line-height:1.75;position:relative;z-index:2;}
+
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;position:relative;z-index:2;}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:11px;padding:5px 14px;border:1px solid var(--border);color:var(--muted);border-radius:4px;background:rgba(162,89,255,0.04);}
+
+  .hero-meta{display:flex;gap:32px;margin-top:36px;position:relative;z-index:2;}
+  .meta-i{text-align:left;}
+  .meta-n{font-family:'Outfit',sans-serif;font-weight:900;font-size:38px;color:var(--accent);line-height:1;}
+  .meta-l{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:2px;}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 40px 80px;}
+
+  .phase{margin-top:42px;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+  .ph-head{padding:20px 26px;display:flex;align-items:center;gap:16px;background:var(--panel);cursor:pointer;user-select:none;transition:background 0.15s;}
+  .ph-head:hover{background:rgba(162,89,255,0.04);}
+  .ph-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;box-shadow:0 0 8px rgba(162,89,255,0.5);}
+  .ph-title{font-family:'Outfit',sans-serif;font-weight:700;font-size:17px;flex:1;color:#fff;}
+  .ph-lvl{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 12px;border-radius:3px;text-transform:uppercase;letter-spacing:0.1em;}
+  .beg{color:var(--accent);border:1px solid rgba(162,89,255,0.3);background:rgba(162,89,255,0.07);}
+  .int{color:var(--soft);border:1px solid rgba(192,132,252,0.3);background:rgba(192,132,252,0.07);}
+  .ph-arr{color:var(--muted);font-size:11px;transition:transform 0.2s;}
+  .phase.open .ph-arr{transform:rotate(90deg);}
+  .ph-body{display:none;border-top:1px solid var(--border);padding:26px;}
+  .phase.open .ph-body{display:block;}
+  .ph-note{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:22px;padding:12px 16px;border-left:2px solid rgba(162,89,255,0.25);background:rgba(162,89,255,0.03);}
+
+  .topics{display:flex;flex-direction:column;gap:6px;}
+  .topic{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 16px;background:rgba(162,89,255,0.025);border:1px solid transparent;border-radius:3px;transition:all 0.15s;}
+  .topic:hover{border-color:var(--border);}
+  .t-icon{font-size:15px;}
+  .t-name{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:4px;}
+  .t-desc{font-size:13px;color:#6a5080;line-height:1.65;font-weight:300;margin-bottom:8px;}
+  .t-links{display:flex;flex-wrap:wrap;gap:6px;}
+  .t-link{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 10px;border:1px solid rgba(162,89,255,0.25);color:var(--accent);text-decoration:none;border-radius:3px;transition:background 0.15s;}
+  .t-link:hover{background:rgba(162,89,255,0.1);}
+
+  /* stack diagram */
+  .stack-block{margin-top:44px;}
+  .stack-head{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;opacity:0.7;}
+  .stack-row{display:flex;align-items:center;gap:0;margin-bottom:6px;flex-wrap:wrap;}
+  .stack-layer{flex:1;min-width:120px;padding:11px 16px;border:1px solid var(--border);background:var(--panel);text-align:center;}
+  .stack-layer-name{font-weight:700;font-size:12px;color:#fff;}
+  .stack-layer-tools{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-top:3px;}
+  .stack-sep{padding:0 8px;color:var(--accent);opacity:0.3;font-size:18px;}
+
+  .ms-block{margin-top:48px;padding:28px;border:1px solid var(--border);background:var(--panel);border-radius:4px;}
+  .ms-head{font-family:'Outfit',sans-serif;font-weight:900;font-size:20px;color:var(--accent);margin-bottom:16px;letter-spacing:-0.01em;}
+  .ms-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;font-size:13px;}
+  .ms-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:6px;}
+
+  .res-block{margin-top:36px;}
+  .res-head{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;opacity:0.7;}
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;}
+  .res-card{padding:14px 16px;background:var(--panel);border:1px solid var(--border);text-decoration:none;display:block;transition:all 0.15s;border-radius:3px;}
+  .res-card:hover{border-color:rgba(162,89,255,0.35);}
+  .res-type{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .res-name{font-weight:600;font-size:13px;color:var(--accent);}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  .hero>*{animation:fadeUp 0.6s ease both;}
+  .tag-row{animation-delay:0.05s;}h1{animation-delay:0.15s;}.hero-sub{animation-delay:0.22s;}.hero-chips{animation-delay:0.28s;}.hero-meta{animation-delay:0.35s;}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <span class="topbar-brand">// ROADMAP · 04 OF 06</span>
+  <span class="topbar-tag">AI AUTOMATION</span>
+</nav>
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="tag-row"><span class="tag-pill">Playbook 04</span><span class="tag-pill">AI & LLM Engineering</span></div>
+  <h1>AI<em>Automation</em></h1>
+  <p class="hero-sub">From prompt engineering and LLM APIs to autonomous agents, RAG pipelines, voice assistants, and no-code automation workflows.</p>
+  <div class="hero-chips">
+    <span class="chip">Python</span><span class="chip">LangChain</span><span class="chip">Ollama</span>
+    <span class="chip">n8n</span><span class="chip">Whisper</span><span class="chip">RAG</span>
+    <span class="chip">LangGraph</span><span class="chip">CrewAI</span>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-i"><div class="meta-n">3</div><div class="meta-l">Phases</div></div>
+    <div class="meta-i"><div class="meta-n">11</div><div class="meta-l">Topics</div></div>
+    <div class="meta-i"><div class="meta-n">~3</div><div class="meta-l">Months</div></div>
+  </div>
+</section>
+<div class="wrap">
+
+  <div class="phase open">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-dot"></span><span class="ph-title">Phase 1 — LLM Fundamentals & APIs</span>
+      <span class="ph-lvl beg">Beginner</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// Python is required for this path. If you're new, complete a Python basics course first. Then understand how LLMs work before touching frameworks.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🧠</span><div>
+          <div class="t-name">How LLMs Work (Intuition)</div>
+          <div class="t-desc">Transformers, tokenisation, context windows, temperature, top-p, top-k sampling. Why LLMs hallucinate. Embedding vectors. You don't need the full math — just the intuition.</div>
+          <div class="t-links">
+            <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" class="t-link">Karpathy: Intro to LLMs</a>
+            <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" class="t-link">Illustrated Transformer</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔑</span><div>
+          <div class="t-name">LLM APIs: OpenAI, Anthropic, Gemini</div>
+          <div class="t-desc">Chat completions endpoint, system/user/assistant roles, streaming responses, function calling / tool use, JSON mode, vision APIs. Compare pricing and capabilities.</div>
+          <div class="t-links">
+            <a href="https://platform.openai.com/docs/guides/chat" target="_blank" class="t-link">OpenAI Chat Docs</a>
+            <a href="https://docs.anthropic.com/en/api/getting-started" target="_blank" class="t-link">Anthropic API</a>
+            <a href="https://ai.google.dev/docs" target="_blank" class="t-link">Gemini API</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">✍️</span><div>
+          <div class="t-name">Prompt Engineering</div>
+          <div class="t-desc">Zero-shot, few-shot, chain-of-thought (CoT), self-consistency, role prompting, structured output (JSON/XML). Getting reliable, repeatable results from LLMs.</div>
+          <div class="t-links">
+            <a href="https://www.promptingguide.ai/" target="_blank" class="t-link">Prompting Guide</a>
+            <a href="https://learnprompting.org/" target="_blank" class="t-link">Learn Prompting</a>
+            <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" class="t-link">DeepLearning.AI Course</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🖥️</span><div>
+          <div class="t-name">Local Models with Ollama</div>
+          <div class="t-desc">Run Mistral, LLaMA 3, Phi-3, Gemma, and others 100% offline. REST API compatible with OpenAI SDK. Perfect for private data and zero API cost. Runs on Windows.</div>
+          <div class="t-links">
+            <a href="https://ollama.com/docs" target="_blank" class="t-link">Ollama Docs</a>
+            <a href="https://ollama.com/library" target="_blank" class="t-link">Model Library</a>
+            <a href="https://github.com/ollama/ollama" target="_blank" class="t-link">GitHub</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-dot"></span><span class="ph-title">Phase 2 — Building AI-Powered Apps</span>
+      <span class="ph-lvl beg">Beginner+</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// Use frameworks to build real AI apps: RAG systems, chatbots with memory, and no-code automation workflows that connect LLMs with external tools.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">⛓️</span><div>
+          <div class="t-name">LangChain</div>
+          <div class="t-desc">Chain LLM calls with tools and memory. LCEL (LangChain Expression Language) for composable pipelines. Prompt templates, output parsers, document loaders, text splitters.</div>
+          <div class="t-links">
+            <a href="https://python.langchain.com/docs/get_started/introduction" target="_blank" class="t-link">LangChain Docs</a>
+            <a href="https://www.youtube.com/watch?v=aywZrzNaKjs" target="_blank" class="t-link">LangChain Crash Course</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">📚</span><div>
+          <div class="t-name">RAG — Retrieval Augmented Generation</div>
+          <div class="t-desc">The most important AI pattern: embed your documents → store in vector DB → retrieve relevant chunks → pass to LLM as context. Build a PDF Q&A app from scratch.</div>
+          <div class="t-links">
+            <a href="https://docs.llamaindex.ai/" target="_blank" class="t-link">LlamaIndex Docs</a>
+            <a href="https://docs.trychroma.com/" target="_blank" class="t-link">Chroma VectorDB</a>
+            <a href="https://www.youtube.com/watch?v=sVcwVQRHIc8" target="_blank" class="t-link">RAG from Scratch</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔗</span><div>
+          <div class="t-name">Vector Databases & Embeddings</div>
+          <div class="t-desc">What embeddings are and why they enable semantic search. Chroma (local), Pinecone (cloud), Weaviate, pgvector (PostgreSQL). Cosine similarity. Chunking strategies.</div>
+          <div class="t-links">
+            <a href="https://docs.trychroma.com/" target="_blank" class="t-link">Chroma Docs</a>
+            <a href="https://www.pinecone.io/learn/" target="_blank" class="t-link">Pinecone Learn</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔄</span><div>
+          <div class="t-name">No-Code AI Automation: n8n</div>
+          <div class="t-desc">Visual workflow builder connecting LLMs with Gmail, Notion, Slack, databases, webhooks, and 400+ integrations. Build AI pipelines without writing code. Self-hostable.</div>
+          <div class="t-links">
+            <a href="https://docs.n8n.io/" target="_blank" class="t-link">n8n Docs</a>
+            <a href="https://www.youtube.com/@n8n-io" target="_blank" class="t-link">n8n YouTube</a>
+            <a href="https://n8n.io/workflows/" target="_blank" class="t-link">Workflow Templates</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-dot"></span><span class="ph-title">Phase 3 — AI Agents & Advanced Pipelines</span>
+      <span class="ph-lvl int">Intermediate</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// Autonomous AI agents plan multi-step tasks, use tools, and interact with the world. The frontier of practical AI engineering in 2025.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🤖</span><div>
+          <div class="t-name">AI Agents & Tool Use</div>
+          <div class="t-desc">ReAct prompting pattern. Function calling / tool use in OpenAI and Anthropic APIs. Agents that can search the web, run code, query databases, and call APIs.</div>
+          <div class="t-links">
+            <a href="https://python.langchain.com/docs/modules/agents/" target="_blank" class="t-link">LangChain Agents</a>
+            <a href="https://docs.anthropic.com/en/docs/tool-use" target="_blank" class="t-link">Anthropic Tool Use</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔀</span><div>
+          <div class="t-name">LangGraph & Multi-Agent Systems</div>
+          <div class="t-desc">Stateful agent workflows as directed graphs. LangGraph for complex, branching agent logic. CrewAI for role-based multi-agent teams. AutoGen for conversation-based agents.</div>
+          <div class="t-links">
+            <a href="https://langchain-ai.github.io/langgraph/" target="_blank" class="t-link">LangGraph</a>
+            <a href="https://docs.crewai.com/" target="_blank" class="t-link">CrewAI Docs</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🎙️</span><div>
+          <div class="t-name">Voice AI Pipelines (STT → LLM → TTS)</div>
+          <div class="t-desc">Whisper for speech-to-text, LLM for reasoning, ElevenLabs or Coqui TTS for voice output. Pipecat for real-time voice agent orchestration. Build a full JARVIS-style assistant.</div>
+          <div class="t-links">
+            <a href="https://github.com/openai/whisper" target="_blank" class="t-link">OpenAI Whisper</a>
+            <a href="https://pipecat.ai/" target="_blank" class="t-link">Pipecat Framework</a>
+            <a href="https://elevenlabs.io/docs" target="_blank" class="t-link">ElevenLabs API</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STACK DIAGRAM -->
+  <div class="stack-block">
+    <div class="stack-head">// Typical AI App Stack</div>
+    <div class="stack-row">
+      <div class="stack-layer"><div class="stack-layer-name">User Interface</div><div class="stack-layer-tools">Streamlit · FastAPI · Next.js</div></div>
+      <div class="stack-sep">↓</div>
+      <div class="stack-layer"><div class="stack-layer-name">Orchestration</div><div class="stack-layer-tools">LangChain · LangGraph · CrewAI</div></div>
+      <div class="stack-sep">↓</div>
+      <div class="stack-layer"><div class="stack-layer-name">LLM</div><div class="stack-layer-tools">OpenAI · Claude · Ollama</div></div>
+      <div class="stack-sep">↓</div>
+      <div class="stack-layer"><div class="stack-layer-name">Memory/Data</div><div class="stack-layer-tools">Chroma · Pinecone · PostgreSQL</div></div>
+    </div>
+  </div>
+
+  <div class="ms-block">
+    <div class="ms-head">Milestone Checkpoints</div>
+    <div class="ms-item"><span class="ms-dot"></span>Build a multi-turn chatbot using OpenAI API with conversation history</div>
+    <div class="ms-item"><span class="ms-dot"></span>Create a PDF Q&A system using RAG + Chroma + LangChain</div>
+    <div class="ms-item"><span class="ms-dot"></span>Build and run an n8n workflow that uses an LLM to process emails</div>
+    <div class="ms-item"><span class="ms-dot"></span>Run Mistral 7B or LLaMA 3 locally with Ollama, with a Python interface</div>
+    <div class="ms-item"><span class="ms-dot"></span>Deploy a tool-using agent that can search + summarise web content</div>
+    <div class="ms-item"><span class="ms-dot"></span>Build a voice pipeline: Whisper → Ollama → Coqui TTS (JARVIS style)</div>
+  </div>
+
+  <div class="res-block">
+    <div class="res-head">// Key Resources</div>
+    <div class="res-grid">
+      <a href="https://www.deeplearning.ai/short-courses/" target="_blank" class="res-card"><div class="res-type">Free Courses</div><div class="res-name">DeepLearning.AI Short Courses</div></a>
+      <a href="https://huggingface.co/learn" target="_blank" class="res-card"><div class="res-type">Platform</div><div class="res-name">Hugging Face Learn</div></a>
+      <a href="https://www.youtube.com/@samwitteveenai" target="_blank" class="res-card"><div class="res-type">YouTube</div><div class="res-name">Sam Witteveen</div></a>
+      <a href="https://www.youtube.com/@Matt_Wolfe" target="_blank" class="res-card"><div class="res-type">YouTube</div><div class="res-name">Matt Wolfe</div></a>
+      <a href="https://docs.n8n.io/" target="_blank" class="res-card"><div class="res-type">Automation</div><div class="res-name">n8n Official Docs</div></a>
+      <a href="https://python.langchain.com/docs/" target="_blank" class="res-card"><div class="res-type">Framework</div><div class="res-name">LangChain Docs</div></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

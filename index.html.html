@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Mastery Roadmaps — 6 Playbooks</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --c1: #00e5ff;   /* Docker/K8s - cyan */
+    --c2: #ff9500;   /* AWS - amber */
+    --c3: #ff3d71;   /* Cybersec - red */
+    --c4: #a259ff;   /* AI - purple */
+    --c5: #00d68f;   /* DB - green */
+    --c6: #ffd166;   /* Data - yellow */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 24px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black, transparent);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(0,229,255,0.08);
+    border: 1px solid rgba(0,229,255,0.25);
+    color: var(--c1);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 span {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero h1 em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    background: linear-gradient(135deg, var(--c1), var(--c4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 48px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .nav-pill {
+    text-decoration: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: 1px solid;
+    transition: all 0.2s ease;
+  }
+  .nav-pill:hover { transform: translateY(-2px); opacity: 0.9; }
+  .pill-1 { color: var(--c1); border-color: var(--c1); background: rgba(0,229,255,0.06); }
+  .pill-2 { color: var(--c2); border-color: var(--c2); background: rgba(255,149,0,0.06); }
+  .pill-3 { color: var(--c3); border-color: var(--c3); background: rgba(255,61,113,0.06); }
+  .pill-4 { color: var(--c4); border-color: var(--c4); background: rgba(162,89,255,0.06); }
+  .pill-5 { color: var(--c5); border-color: var(--c5); background: rgba(0,214,143,0.06); }
+  .pill-6 { color: var(--c6); border-color: var(--c6); background: rgba(255,209,102,0.06); }
+
+  /* ── SECTION WRAPPER ── */
+  .roadmap-section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .section-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.12;
+    letter-spacing: -0.05em;
+    flex-shrink: 0;
+    min-width: 90px;
+  }
+
+  .section-title-block { flex: 1; }
+
+  .section-tag {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.8;
+  }
+
+  /* ── PHASE CARDS ── */
+  .phases {
+    display: grid;
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .phase {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .phase:hover { border-color: rgba(255,255,255,0.15); }
+
+  .phase-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .phase-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .phase-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    flex: 1;
+  }
+
+  .phase-level {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  .phase-arrow {
+    font-size: 12px;
+    opacity: 0.4;
+    transition: transform 0.2s;
+  }
+
+  .phase.open .phase-arrow { transform: rotate(90deg); }
+
+  .phase-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase.open .phase-body { display: block; }
+
+  .phase-intro {
+    color: var(--muted);
+    font-size: 12px;
+    padding: 16px 0 20px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* Topics */
+  .topics { display: flex; flex-direction: column; gap: 8px; }
+
+  .topic {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,0.025);
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .topic:hover { border-color: var(--border); }
+
+  .topic-icon { font-size: 14px; margin-top: 1px; flex-shrink: 0; }
+
+  .topic-content { flex: 1; }
+
+  .topic-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .topic-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .topic-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .topic-link {
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1px solid;
+    letter-spacing: 0.05em;
+    transition: opacity 0.15s;
+  }
+
+  .topic-link:hover { opacity: 0.75; }
+
+  /* ── MILESTONE BAR ── */
+  .milestone-bar {
+    margin-top: 32px;
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .milestone-bar h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.5;
+  }
+
+  .milestones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .milestone {
+    font-size: 11px;
+    padding: 5px 14px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .milestone::before { content: '✓'; font-size: 10px; opacity: 0.5; }
+
+  /* ── RESOURCE GRID ── */
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .resource-card {
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    display: block;
+    transition: all 0.2s;
+  }
+
+  .resource-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.15); }
+
+  .resource-type {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0.45;
+    color: var(--text);
+  }
+
+  .resource-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 60px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  footer span { opacity: 0.4; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero .badge { animation-delay: 0.1s; }
+  .hero h1    { animation-delay: 0.2s; }
+  .hero-sub   { animation-delay: 0.3s; }
+  .nav-pills  { animation-delay: 0.4s; }
+
+  @media (max-width: 600px) {
+    .section-header { flex-direction: column; gap: 8px; }
+    .section-num { font-size: 48px; min-width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <span class="badge">6 Independent Playbooks</span>
+
+  <h1>
+    <span>Tech Mastery</span>
+    <em>Roadmaps</em>
+  </h1>
+
+  <p class="hero-sub">
+    From zero to job-ready. Six structured paths covering Containers, Cloud, Security, AI, Databases, and Data Analysis — each a standalone playbook.
+  </p>
+
+  <div class="nav-pills">
+    <a href="#containers"  class="nav-pill pill-1">01 · Containers</a>
+    <a href="#aws"         class="nav-pill pill-2">02 · AWS & Cloud</a>
+    <a href="#cybersec"    class="nav-pill pill-3">03 · Cybersecurity</a>
+    <a href="#ai"          class="nav-pill pill-4">04 · AI Automation</a>
+    <a href="#databases"   class="nav-pill pill-5">05 · Databases</a>
+    <a href="#data"        class="nav-pill pill-6">06 · Data Analysis</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 1: CONTAINERS ══════════════════════════════ -->
+<section id="containers" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c1)">01</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c1)">Containerisation</div>
+      <h2 class="section-title" style="color:var(--c1)">Docker &amp; Kubernetes</h2>
+      <p class="section-desc">
+        Learn to package applications into portable containers with Docker, then orchestrate them at scale with Kubernetes. The backbone of modern DevOps and cloud-native development.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+
+    <!-- Phase 1 -->
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c1)"></span>
+        <span class="phase-label">Phase 1 — Foundations</span>
+        <span class="phase-level" style="background:rgba(0,229,255,0.1);color:var(--c1)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Understand virtual machines vs containers, why Docker exists, and how to run your first container. No prior DevOps knowledge needed.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">📦</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">What are Containers?</div>
+              <div class="topic-desc">VMs vs containers, namespaces, cgroups, kernel sharing. Why Docker solved the "works on my machine" problem.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/get-started/overview/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Docker Docs</a>
+                <a href="https://www.youtube.com/watch?v=3c-iBn73dDE" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">TechWorld Video</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🛠️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Docker Installation &amp; CLI</div>
+              <div class="topic-desc">Install Docker Desktop, learn core commands: run, pull, ps, images, stop, rm, exec, logs.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/get-docker/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Install Guide</a>
+                <a href="https://dockerlabs.collabnix.com/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Docker Labs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">📄</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Writing Dockerfiles</div>
+              <div class="topic-desc">FROM, RUN, COPY, WORKDIR, EXPOSE, CMD, ENTRYPOINT. Layer caching and image optimization basics.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/engine/reference/builder/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Dockerfile Ref</a>
+                <a href="https://www.youtube.com/watch?v=pTFZFxd5hgI" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Video Tutorial</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🗄️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Docker Images &amp; Hub</div>
+              <div class="topic-desc">Building, tagging, and pushing images. Using Docker Hub and exploring official images.</div>
+              <div class="topic-links">
+                <a href="https://hub.docker.com/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Docker Hub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c1)"></span>
+        <span class="phase-label">Phase 2 — Docker Deep Dive</span>
+        <span class="phase-level" style="background:rgba(0,229,255,0.1);color:var(--c1)">Beginner+</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Networking, volumes, multi-container apps with Docker Compose. This is where Docker becomes actually useful for real projects.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🌐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Docker Networking</div>
+              <div class="topic-desc">Bridge, host, overlay networks. Container-to-container communication. Port mapping (-p flag). DNS in Docker.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/network/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Networking Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">💾</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Volumes &amp; Persistence</div>
+              <div class="topic-desc">Named volumes, bind mounts, tmpfs. How to persist database data and share files between containers.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/storage/volumes/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Volumes Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🎼</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Docker Compose</div>
+              <div class="topic-desc">Define multi-service apps with docker-compose.yml. Services, depends_on, environment variables, health checks.</div>
+              <div class="topic-links">
+                <a href="https://docs.docker.com/compose/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Compose Docs</a>
+                <a href="https://www.youtube.com/watch?v=DM65_JyGxCo" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Video Guide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c1)"></span>
+        <span class="phase-label">Phase 3 — Kubernetes Basics</span>
+        <span class="phase-level" style="background:rgba(0,229,255,0.1);color:var(--c1)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Kubernetes (K8s) orchestrates containers across multiple machines. Start with core concepts before touching cloud-managed K8s.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">⚙️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">K8s Architecture</div>
+              <div class="topic-desc">Control plane (API server, etcd, scheduler, controller manager), worker nodes, kubelet, kube-proxy. Cluster anatomy.</div>
+              <div class="topic-links">
+                <a href="https://kubernetes.io/docs/concepts/overview/components/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">K8s Docs</a>
+                <a href="https://www.youtube.com/watch?v=X48VuDVv0do" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">TechWorld Full Course</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🧱</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Core Objects: Pods, Deployments, Services</div>
+              <div class="topic-desc">YAML manifests, kubectl apply, get, describe, logs. ReplicaSets, rolling updates, ClusterIP vs NodePort vs LoadBalancer.</div>
+              <div class="topic-links">
+                <a href="https://kubernetes.io/docs/concepts/workloads/pods/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Pods Docs</a>
+                <a href="https://play.instruqt.com/kubernetes" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Interactive Lab</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🗺️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">ConfigMaps, Secrets, Namespaces</div>
+              <div class="topic-desc">Environment configuration, sensitive data, and resource isolation in multi-team clusters.</div>
+              <div class="topic-links">
+                <a href="https://kubernetes.io/docs/concepts/configuration/configmap/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">ConfigMaps</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔄</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c1)">Ingress &amp; Helm</div>
+              <div class="topic-desc">Route external traffic with Ingress controllers. Package and deploy apps with Helm charts — Kubernetes' package manager.</div>
+              <div class="topic-links">
+                <a href="https://helm.sh/docs/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Helm Docs</a>
+                <a href="https://artifacthub.io/" target="_blank" class="topic-link" style="color:var(--c1);border-color:rgba(0,229,255,0.3)">Artifact Hub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Containerise a web app</span>
+      <span class="milestone">Run multi-service stack with Compose</span>
+      <span class="milestone">Deploy app to local Minikube</span>
+      <span class="milestone">Write Deployment + Service YAML</span>
+      <span class="milestone">Use Helm to deploy Nginx</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c1);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://labs.play-with-docker.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Free Lab</div>
+        <div class="resource-name" style="color:var(--c1)">Play With Docker</div>
+      </a>
+      <a href="https://killer.sh/" target="_blank" class="resource-card">
+        <div class="resource-type">Exam Prep</div>
+        <div class="resource-name" style="color:var(--c1)">killer.sh (CKA Prep)</div>
+      </a>
+      <a href="https://kodekloud.com/courses/docker-for-the-absolute-beginner/" target="_blank" class="resource-card">
+        <div class="resource-type">Course</div>
+        <div class="resource-name" style="color:var(--c1)">KodeKloud Docker</div>
+      </a>
+      <a href="https://www.udemy.com/course/learn-kubernetes/" target="_blank" class="resource-card">
+        <div class="resource-type">Paid Course</div>
+        <div class="resource-name" style="color:var(--c1)">Mumshad K8s Course</div>
+      </a>
+      <a href="https://kubernetes.io/docs/tutorials/" target="_blank" class="resource-card">
+        <div class="resource-type">Official</div>
+        <div class="resource-name" style="color:var(--c1)">K8s Tutorials</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 2: AWS ══════════════════════════════ -->
+<section id="aws" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c2)">02</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c2)">Cloud Computing</div>
+      <h2 class="section-title" style="color:var(--c2)">AWS &amp; The Cloud</h2>
+      <p class="section-desc">
+        AWS powers a third of the internet. Learn cloud fundamentals, then core AWS services, then architect real-world solutions. The cloud practitioner cert is your first major milestone.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c2)"></span>
+        <span class="phase-label">Phase 1 — Cloud Fundamentals</span>
+        <span class="phase-level" style="background:rgba(255,149,0,0.1);color:var(--c2)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Before touching AWS, understand the "why" of cloud computing — the models, benefits, and economics that make it so powerful.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">☁️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">Cloud Models: IaaS, PaaS, SaaS</div>
+              <div class="topic-desc">Infrastructure, Platform, and Software as a Service. On-premises vs cloud vs hybrid. Public vs private cloud.</div>
+              <div class="topic-links">
+                <a href="https://aws.amazon.com/types-of-cloud-computing/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">AWS Explainer</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🏗️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">AWS Global Infrastructure</div>
+              <div class="topic-desc">Regions, Availability Zones, Edge Locations. How AWS physical infrastructure maps to services and latency.</div>
+              <div class="topic-links">
+                <a href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">AWS Infrastructure Map</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🆓</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">Create AWS Free Tier Account</div>
+              <div class="topic-desc">Set up billing alerts immediately! Explore the console. Understand the 12-month free tier and always-free limits.</div>
+              <div class="topic-links">
+                <a href="https://aws.amazon.com/free/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">Free Tier</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c2)"></span>
+        <span class="phase-label">Phase 2 — Core AWS Services</span>
+        <span class="phase-level" style="background:rgba(255,149,0,0.1);color:var(--c2)">Beginner+</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">The 80% of services you'll use in 80% of projects. Learn each by actually using them in the console and CLI.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🖥️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">EC2 — Compute</div>
+              <div class="topic-desc">Launch instances, choose AMIs and instance types, security groups, key pairs, Elastic IPs, Auto Scaling groups.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/ec2/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">EC2 Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🗂️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">S3 — Object Storage</div>
+              <div class="topic-desc">Buckets, objects, versioning, lifecycle policies, static website hosting, bucket policies and ACLs, storage classes.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/s3/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">S3 Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔒</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">IAM — Identity &amp; Access</div>
+              <div class="topic-desc">Users, groups, roles, policies (least privilege principle). MFA, access keys, cross-account access. Critical for security.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/iam/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">IAM Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🌐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">VPC — Networking</div>
+              <div class="topic-desc">Virtual Private Clouds, subnets (public/private), route tables, internet gateways, NAT gateways, security groups vs NACLs.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/vpc/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">VPC Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">⚡</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">Lambda — Serverless</div>
+              <div class="topic-desc">Functions triggered by events, no server management, pay-per-execution. Integrates with API Gateway, S3, DynamoDB.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/lambda/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">Lambda Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🗄️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">RDS &amp; DynamoDB</div>
+              <div class="topic-desc">Managed relational databases (MySQL, Postgres) with RDS. NoSQL at scale with DynamoDB. Multi-AZ and read replicas.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/rds/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">RDS Docs</a>
+                <a href="https://docs.aws.amazon.com/dynamodb/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">DynamoDB Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c2)"></span>
+        <span class="phase-label">Phase 3 — Intermediate Architecture</span>
+        <span class="phase-level" style="background:rgba(255,149,0,0.1);color:var(--c2)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Start thinking like a cloud architect. Combine services to build scalable, resilient, cost-optimized systems. Pursue the AWS SAA-C03 certification.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">⚖️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">Load Balancing &amp; Auto Scaling</div>
+              <div class="topic-desc">ALB vs NLB vs CLB. Target groups, listeners, health checks. Auto Scaling groups, launch templates, scaling policies.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/elasticloadbalancing/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">ELB Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🏗️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">Infrastructure as Code: CloudFormation &amp; Terraform</div>
+              <div class="topic-desc">Define AWS resources as code. CloudFormation (native) and Terraform (multi-cloud). Templates, stacks, state management.</div>
+              <div class="topic-links">
+                <a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">Terraform AWS Tutorial</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">📡</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c2)">SQS, SNS, EventBridge</div>
+              <div class="topic-desc">Decouple services with message queues and pub/sub patterns. Event-driven architecture fundamentals.</div>
+              <div class="topic-links">
+                <a href="https://docs.aws.amazon.com/sqs/" target="_blank" class="topic-link" style="color:var(--c2);border-color:rgba(255,149,0,0.3)">SQS Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Host a static website on S3</span>
+      <span class="milestone">Launch an EC2 + SSH in</span>
+      <span class="milestone">Create a Lambda + API Gateway endpoint</span>
+      <span class="milestone">Pass AWS Cloud Practitioner (CLF-C02)</span>
+      <span class="milestone">Build a 3-tier VPC architecture</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c2);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://explore.skillbuilder.aws/learn" target="_blank" class="resource-card">
+        <div class="resource-type">Official</div>
+        <div class="resource-name" style="color:var(--c2)">AWS Skill Builder</div>
+      </a>
+      <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/" target="_blank" class="resource-card">
+        <div class="resource-type">Course</div>
+        <div class="resource-name" style="color:var(--c2)">Stephane Maarek SAA</div>
+      </a>
+      <a href="https://acloudguru.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Platform</div>
+        <div class="resource-name" style="color:var(--c2)">A Cloud Guru</div>
+      </a>
+      <a href="https://www.exampro.co/" target="_blank" class="resource-card">
+        <div class="resource-type">Exam Prep</div>
+        <div class="resource-name" style="color:var(--c2)">ExamPro</div>
+      </a>
+      <a href="https://workshops.aws/" target="_blank" class="resource-card">
+        <div class="resource-type">Free Labs</div>
+        <div class="resource-name" style="color:var(--c2)">AWS Workshops</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 3: CYBERSEC ══════════════════════════════ -->
+<section id="cybersec" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c3)">03</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c3)">Ethical Hacking</div>
+      <h2 class="section-title" style="color:var(--c3)">Cybersecurity</h2>
+      <p class="section-desc">
+        Learn to think like an attacker to defend like a pro. Covers networking fundamentals, Linux, offensive techniques, and defensive security — all in legal, lab-based environments.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c3)"></span>
+        <span class="phase-label">Phase 1 — Core Foundations</span>
+        <span class="phase-level" style="background:rgba(255,61,113,0.1);color:var(--c3)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Cybersecurity demands strong foundational knowledge. Skip this and you'll struggle. Spend real time here.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🌐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Networking Fundamentals</div>
+              <div class="topic-desc">OSI model, TCP/IP, subnetting, DNS, HTTP/HTTPS, ARP, ICMP. Wireshark for packet capture and analysis.</div>
+              <div class="topic-links">
+                <a href="https://tryhackme.com/room/introtolan" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">TryHackMe LAN</a>
+                <a href="https://www.youtube.com/watch?v=IPvYjXCsTg8" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Networking Video</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🐧</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Linux Fundamentals</div>
+              <div class="topic-desc">File system, permissions (chmod/chown), bash scripting, process management, cron, grep, awk, sed. Kali Linux setup.</div>
+              <div class="topic-links">
+                <a href="https://tryhackme.com/room/linuxfundamentalspart1" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">TryHackMe Linux</a>
+                <a href="https://overthewire.org/wargames/bandit/" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">OverTheWire Bandit</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Security Concepts</div>
+              <div class="topic-desc">CIA triad (Confidentiality, Integrity, Availability), authentication vs authorisation, cryptography basics, hashing vs encryption.</div>
+              <div class="topic-links">
+                <a href="https://tryhackme.com/room/cryptographyintro" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Crypto Intro</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🖥️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Set Up a Lab</div>
+              <div class="topic-desc">VirtualBox + Kali Linux + Metasploitable2. Never test on systems you don't own. Lab = safe practice environment.</div>
+              <div class="topic-links">
+                <a href="https://www.kali.org/docs/installation/" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Kali Install</a>
+                <a href="https://tryhackme.com" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">TryHackMe</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c3)"></span>
+        <span class="phase-label">Phase 2 — Offensive Security</span>
+        <span class="phase-level" style="background:rgba(255,61,113,0.1);color:var(--c3)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Ethical hacking methodology, reconnaissance, exploitation, and post-exploitation. Always in legal lab environments.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🔍</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Reconnaissance &amp; Scanning</div>
+              <div class="topic-desc">Passive vs active recon. Nmap (port scanning, service detection, OS fingerprinting), OSINT tools, Shodan basics.</div>
+              <div class="topic-links">
+                <a href="https://nmap.org/book/toc.html" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Nmap Book</a>
+                <a href="https://tryhackme.com/room/furthernmap" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Nmap Room</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">💥</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Exploitation with Metasploit</div>
+              <div class="topic-desc">msfconsole, search/use/set/run workflow, payloads, Meterpreter sessions. Exploit known CVEs in lab targets.</div>
+              <div class="topic-links">
+                <a href="https://docs.metasploit.com/" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Metasploit Docs</a>
+                <a href="https://tryhackme.com/room/metasploitintro" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Metasploit Room</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🌍</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Web Application Hacking</div>
+              <div class="topic-desc">OWASP Top 10: SQLi, XSS, IDOR, CSRF, Broken Auth. Burp Suite for intercepting requests. DVWA and WebGoat for practice.</div>
+              <div class="topic-links">
+                <a href="https://portswigger.net/web-security" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">PortSwigger Labs</a>
+                <a href="https://owasp.org/www-project-top-ten/" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">OWASP Top 10</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔓</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Password Cracking &amp; Privilege Escalation</div>
+              <div class="topic-desc">Hashcat, John the Ripper. Linux/Windows privesc techniques: SUID bits, PATH injection, unquoted service paths.</div>
+              <div class="topic-links">
+                <a href="https://tryhackme.com/room/linprivesc" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Linux PrivEsc</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c3)"></span>
+        <span class="phase-label">Phase 3 — Defensive Security &amp; Certs</span>
+        <span class="phase-level" style="background:rgba(255,61,113,0.1);color:var(--c3)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Blue team skills: incident response, SIEM, vulnerability management, and the certifications employers actually recognise.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🛡️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">SOC Fundamentals &amp; SIEM</div>
+              <div class="topic-desc">Security Operations Center workflow, log analysis, Splunk/ELK stack basics, alert triage, threat hunting.</div>
+              <div class="topic-links">
+                <a href="https://tryhackme.com/room/splunk101" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">Splunk Room</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🏆</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c3)">Certifications Path</div>
+              <div class="topic-desc">CompTIA Security+ (entry-level, highly valued) → CEH or eJPT (offensive) → OSCP (advanced red team, the gold standard).</div>
+              <div class="topic-links">
+                <a href="https://www.comptia.org/certifications/security" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">CompTIA Sec+</a>
+                <a href="https://elearnsecurity.com/product/ejpt-certification/" target="_blank" class="topic-link" style="color:var(--c3);border-color:rgba(255,61,113,0.3)">eJPT</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Complete TryHackMe Pre-Security Path</span>
+      <span class="milestone">Exploit Metasploitable in local lab</span>
+      <span class="milestone">Solve 10 PortSwigger Web Security Labs</span>
+      <span class="milestone">Complete first HackTheBox easy machine</span>
+      <span class="milestone">Pass CompTIA Security+</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c3);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://tryhackme.com" target="_blank" class="resource-card">
+        <div class="resource-type">Platform</div>
+        <div class="resource-name" style="color:var(--c3)">TryHackMe</div>
+      </a>
+      <a href="https://www.hackthebox.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Platform</div>
+        <div class="resource-name" style="color:var(--c3)">HackTheBox</div>
+      </a>
+      <a href="https://portswigger.net/web-security" target="_blank" class="resource-card">
+        <div class="resource-type">Free Labs</div>
+        <div class="resource-name" style="color:var(--c3)">PortSwigger Academy</div>
+      </a>
+      <a href="https://www.youtube.com/@NetworkChuck" target="_blank" class="resource-card">
+        <div class="resource-type">YouTube</div>
+        <div class="resource-name" style="color:var(--c3)">NetworkChuck</div>
+      </a>
+      <a href="https://www.tcm-sec.com/courses/" target="_blank" class="resource-card">
+        <div class="resource-type">Courses</div>
+        <div class="resource-name" style="color:var(--c3)">TCM Security</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 4: AI AUTOMATION ══════════════════════════════ -->
+<section id="ai" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c4)">04</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c4)">Artificial Intelligence</div>
+      <h2 class="section-title" style="color:var(--c4)">AI Automation</h2>
+      <p class="section-desc">
+        Build AI-powered systems using APIs, local models, agents, and automation tools. Covers prompt engineering, LangChain, n8n, and deploying real automation workflows.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c4)"></span>
+        <span class="phase-label">Phase 1 — AI Fundamentals</span>
+        <span class="phase-level" style="background:rgba(162,89,255,0.1);color:var(--c4)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Understand what LLMs actually are, how to talk to them via API, and the basics of prompt engineering. Python required for this path.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🤖</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">How LLMs Work</div>
+              <div class="topic-desc">Transformers, tokens, context windows, temperature, top-p. The intuition behind why models behave as they do.</div>
+              <div class="topic-links">
+                <a href="https://www.youtube.com/watch?v=zjkBMFhNj_g" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Karpathy Intro</a>
+                <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Illustrated Transformer</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔑</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Using LLM APIs</div>
+              <div class="topic-desc">OpenAI API, Anthropic Claude API, Google Gemini API. Chat completions, system prompts, streaming, function calling.</div>
+              <div class="topic-links">
+                <a href="https://platform.openai.com/docs" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">OpenAI Docs</a>
+                <a href="https://docs.anthropic.com/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Anthropic Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">✍️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Prompt Engineering</div>
+              <div class="topic-desc">Zero-shot, few-shot, chain-of-thought, role prompting. Structured output. The art of getting reliable results from LLMs.</div>
+              <div class="topic-links">
+                <a href="https://www.promptingguide.ai/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Prompting Guide</a>
+                <a href="https://learnprompting.org/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Learn Prompting</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🖥️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Local Models with Ollama</div>
+              <div class="topic-desc">Run Mistral, LLaMA, Phi and others 100% offline. Perfect for private automation, no API cost. Works on your Windows machine.</div>
+              <div class="topic-links">
+                <a href="https://ollama.com/docs" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Ollama Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c4)"></span>
+        <span class="phase-label">Phase 2 — Building AI Apps</span>
+        <span class="phase-level" style="background:rgba(162,89,255,0.1);color:var(--c4)">Beginner+</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Use frameworks to build real AI-powered applications: chatbots, document Q&A, and automation workflows.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">⛓️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">LangChain / LlamaIndex</div>
+              <div class="topic-desc">Chain LLM calls together, build RAG (Retrieval Augmented Generation) systems, add memory to chatbots. LlamaIndex for document Q&A.</div>
+              <div class="topic-links">
+                <a href="https://python.langchain.com/docs/get_started/introduction" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">LangChain Docs</a>
+                <a href="https://docs.llamaindex.ai/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">LlamaIndex Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔗</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Vector Databases</div>
+              <div class="topic-desc">Semantic search using embeddings. Chroma, Pinecone, Weaviate. The backbone of RAG systems and AI memory.</div>
+              <div class="topic-links">
+                <a href="https://docs.trychroma.com/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Chroma Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔄</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">No-Code Automation: n8n &amp; Zapier</div>
+              <div class="topic-desc">Build visual AI workflows that connect LLMs with apps like Gmail, Notion, Slack, and databases without writing code.</div>
+              <div class="topic-links">
+                <a href="https://docs.n8n.io/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">n8n Docs</a>
+                <a href="https://www.youtube.com/@n8n-io" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">n8n YouTube</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c4)"></span>
+        <span class="phase-label">Phase 3 — AI Agents &amp; Advanced</span>
+        <span class="phase-level" style="background:rgba(162,89,255,0.1);color:var(--c4)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Autonomous agents that plan, use tools, and complete multi-step tasks. The frontier of practical AI engineering.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🧠</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">AI Agents &amp; Tool Use</div>
+              <div class="topic-desc">ReAct pattern, function calling, tool-using agents. LangGraph for stateful agent workflows. OpenAI Assistants API.</div>
+              <div class="topic-links">
+                <a href="https://langchain-ai.github.io/langgraph/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">LangGraph</a>
+                <a href="https://docs.crewai.com/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">CrewAI</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🎙️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Voice AI Pipelines</div>
+              <div class="topic-desc">Whisper (speech-to-text), LLM processing, TTS (ElevenLabs, Coqui). Build voice assistants like your JARVIS project.</div>
+              <div class="topic-links">
+                <a href="https://github.com/openai/whisper" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Whisper GitHub</a>
+                <a href="https://pipecat.ai/" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">Pipecat Framework</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🚀</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c4)">Fine-tuning &amp; Deployment</div>
+              <div class="topic-desc">LoRA/QLoRA fine-tuning basics with Unsloth. Deploy AI apps with FastAPI + Docker. Hugging Face Hub for models.</div>
+              <div class="topic-links">
+                <a href="https://huggingface.co/docs/transformers/training" target="_blank" class="topic-link" style="color:var(--c4);border-color:rgba(162,89,255,0.3)">HF Training Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Build a chatbot with OpenAI API</span>
+      <span class="milestone">Create PDF Q&A with RAG + Chroma</span>
+      <span class="milestone">Automate a real workflow in n8n</span>
+      <span class="milestone">Run Mistral locally with Ollama</span>
+      <span class="milestone">Build a tool-using agent with LangGraph</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c4);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://www.deeplearning.ai/short-courses/" target="_blank" class="resource-card">
+        <div class="resource-type">Free Courses</div>
+        <div class="resource-name" style="color:var(--c4)">DeepLearning.AI Short Courses</div>
+      </a>
+      <a href="https://huggingface.co/learn" target="_blank" class="resource-card">
+        <div class="resource-type">Platform</div>
+        <div class="resource-name" style="color:var(--c4)">Hugging Face Learn</div>
+      </a>
+      <a href="https://www.youtube.com/@samwitteveenai" target="_blank" class="resource-card">
+        <div class="resource-type">YouTube</div>
+        <div class="resource-name" style="color:var(--c4)">Sam Witteveen</div>
+      </a>
+      <a href="https://www.youtube.com/@aimakerspace" target="_blank" class="resource-card">
+        <div class="resource-type">YouTube</div>
+        <div class="resource-name" style="color:var(--c4)">AI Makerspace</div>
+      </a>
+      <a href="https://docs.n8n.io/" target="_blank" class="resource-card">
+        <div class="resource-type">Automation</div>
+        <div class="resource-name" style="color:var(--c4)">n8n Official Docs</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 5: DATABASES ══════════════════════════════ -->
+<section id="databases" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c5)">05</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c5)">Data Storage</div>
+      <h2 class="section-title" style="color:var(--c5)">Databases</h2>
+      <p class="section-desc">
+        From SQL basics through PostgreSQL to modern BaaS platforms like Supabase. Covers relational databases, NoSQL, performance, and backend integration patterns.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c5)"></span>
+        <span class="phase-label">Phase 1 — SQL Fundamentals</span>
+        <span class="phase-level" style="background:rgba(0,214,143,0.1);color:var(--c5)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">SQL is the language of data. Even NoSQL engineers need it. Learn it properly once and it applies everywhere.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">📐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Relational Model &amp; Database Design</div>
+              <div class="topic-desc">Tables, rows, columns, primary/foreign keys. Normalisation (1NF, 2NF, 3NF). ER diagrams. When to denormalise.</div>
+              <div class="topic-links">
+                <a href="https://www.lucidchart.com/pages/er-diagrams" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">ER Diagram Guide</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔤</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Core SQL Syntax</div>
+              <div class="topic-desc">SELECT, INSERT, UPDATE, DELETE. WHERE, ORDER BY, GROUP BY, HAVING. JOINs (INNER, LEFT, RIGHT, FULL). Subqueries.</div>
+              <div class="topic-links">
+                <a href="https://sqlzoo.net/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">SQLZoo</a>
+                <a href="https://www.sqltutorial.org/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">SQL Tutorial</a>
+                <a href="https://mode.com/sql-tutorial/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Mode Analytics SQL</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🏋️</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Practice Platforms</div>
+              <div class="topic-desc">Solve real SQL problems on LeetCode, HackerRank, or StrataScratch. Competitive SQL practice builds fluency fast.</div>
+              <div class="topic-links">
+                <a href="https://leetcode.com/problemset/database/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">LeetCode DB</a>
+                <a href="https://www.stratascratch.com/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">StrataScratch</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c5)"></span>
+        <span class="phase-label">Phase 2 — PostgreSQL Deep Dive</span>
+        <span class="phase-level" style="background:rgba(0,214,143,0.1);color:var(--c5)">Beginner+</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">PostgreSQL is the most powerful open-source relational database. The industry standard for serious applications.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🐘</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">PostgreSQL Setup &amp; psql CLI</div>
+              <div class="topic-desc">Install locally or use Docker. Connect via psql, pgAdmin, or TablePlus. Learn \d, \l, \c meta-commands.</div>
+              <div class="topic-links">
+                <a href="https://www.postgresql.org/docs/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">PostgreSQL Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🚀</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Advanced SQL Features</div>
+              <div class="topic-desc">Window functions (RANK, ROW_NUMBER, LAG), CTEs, JSONB, full-text search, array types, views, materialised views.</div>
+              <div class="topic-links">
+                <a href="https://www.postgresqltutorial.com/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">PostgreSQL Tutorial</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">⚡</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Indexing &amp; Performance</div>
+              <div class="topic-desc">B-tree, GIN, GiST indexes. EXPLAIN ANALYZE to diagnose slow queries. Vacuuming, connection pooling with PgBouncer.</div>
+              <div class="topic-links">
+                <a href="https://use-the-index-luke.com/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Use The Index, Luke</div>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🟩</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Supabase — Postgres as a Service</div>
+              <div class="topic-desc">Supabase wraps PostgreSQL with auth, real-time subscriptions, edge functions, and REST/GraphQL APIs. Perfect for full-stack apps.</div>
+              <div class="topic-links">
+                <a href="https://supabase.com/docs" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Supabase Docs</a>
+                <a href="https://www.youtube.com/watch?v=dU7GwCOgvNY" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Supabase Crash Course</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c5)"></span>
+        <span class="phase-label">Phase 3 — NoSQL &amp; Modern Databases</span>
+        <span class="phase-level" style="background:rgba(0,214,143,0.1);color:var(--c5)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Different problems call for different databases. Understand when to choose NoSQL, graph, or time-series databases.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🍃</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">MongoDB — Document Database</div>
+              <div class="topic-desc">BSON documents, CRUD operations, aggregation pipeline, schema design patterns. Mongoose ODM for Node.js.</div>
+              <div class="topic-links">
+                <a href="https://www.mongodb.com/docs/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">MongoDB Docs</a>
+                <a href="https://university.mongodb.com/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">MongoDB University</div>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">⚡</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">Redis — In-Memory Store</div>
+              <div class="topic-desc">Caching, session storage, pub/sub, rate limiting. Data structures: strings, lists, sets, sorted sets, hashes.</div>
+              <div class="topic-links">
+                <a href="https://redis.io/docs/" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Redis Docs</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔌</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c5)">ORMs &amp; Query Builders</div>
+              <div class="topic-desc">Prisma (TypeScript), SQLAlchemy (Python), Drizzle. Abstract database interactions, handle migrations, type safety.</div>
+              <div class="topic-links">
+                <a href="https://www.prisma.io/docs" target="_blank" class="topic-link" style="color:var(--c5);border-color:rgba(0,214,143,0.3)">Prisma Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Complete 50 SQL problems on LeetCode</span>
+      <span class="milestone">Design and build a normalised DB schema</span>
+      <span class="milestone">Set up a Supabase project with auth</span>
+      <span class="milestone">Optimise a slow query using EXPLAIN</span>
+      <span class="milestone">Build a REST API backed by PostgreSQL</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c5);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://sqlbolt.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Interactive</div>
+        <div class="resource-name" style="color:var(--c5)">SQLBolt</div>
+      </a>
+      <a href="https://www.postgresql.org/docs/current/" target="_blank" class="resource-card">
+        <div class="resource-type">Official</div>
+        <div class="resource-name" style="color:var(--c5)">PostgreSQL Docs</div>
+      </a>
+      <a href="https://supabase.com/docs" target="_blank" class="resource-card">
+        <div class="resource-type">BaaS</div>
+        <div class="resource-name" style="color:var(--c5)">Supabase Docs</div>
+      </a>
+      <a href="https://use-the-index-luke.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Book (Free)</div>
+        <div class="resource-name" style="color:var(--c5)">Use The Index, Luke</div>
+      </a>
+      <a href="https://university.mongodb.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Free Cert</div>
+        <div class="resource-name" style="color:var(--c5)">MongoDB University</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ ROADMAP 6: DATA ANALYSIS ══════════════════════════════ -->
+<section id="data" class="roadmap-section">
+  <div class="section-header">
+    <div class="section-num" style="color:var(--c6)">06</div>
+    <div class="section-title-block">
+      <div class="section-tag" style="color:var(--c6)">Analytics &amp; Insights</div>
+      <h2 class="section-title" style="color:var(--c6)">Data Analysis</h2>
+      <p class="section-desc">
+        Turn raw data into decisions. Learn Python-based data analysis with Pandas, visualisation with Matplotlib/Seaborn, and statistics — the foundation of data science and BI roles.
+      </p>
+    </div>
+  </div>
+
+  <div class="phases">
+    <div class="phase open">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c6)"></span>
+        <span class="phase-label">Phase 1 — Python for Data</span>
+        <span class="phase-level" style="background:rgba(255,209,102,0.1);color:var(--c6)">Beginner</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Python is the language of data analysis. Alongside SQL, these two skills unlock 90% of data analyst job descriptions.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">🐍</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Python Basics for Analysts</div>
+              <div class="topic-desc">Variables, lists, dicts, loops, functions, list comprehensions. Focused on data manipulation, not software engineering.</div>
+              <div class="topic-links">
+                <a href="https://www.kaggle.com/learn/python" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Kaggle Python</a>
+                <a href="https://cs50.harvard.edu/python/2022/" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">CS50P</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔢</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">NumPy Fundamentals</div>
+              <div class="topic-desc">Arrays, broadcasting, vectorised operations. The engine behind Pandas. Essential for understanding data performance.</div>
+              <div class="topic-links">
+                <a href="https://numpy.org/doc/stable/user/absolute_beginners.html" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">NumPy Beginner Guide</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🐼</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Pandas — Data Manipulation</div>
+              <div class="topic-desc">DataFrames, Series, read_csv/read_excel, groupby, merge/join, pivot_table, handling nulls, apply, loc/iloc.</div>
+              <div class="topic-links">
+                <a href="https://pandas.pydata.org/docs/getting_started/index.html" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Pandas Docs</a>
+                <a href="https://www.kaggle.com/learn/pandas" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Kaggle Pandas</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c6)"></span>
+        <span class="phase-label">Phase 2 — Visualisation &amp; EDA</span>
+        <span class="phase-level" style="background:rgba(255,209,102,0.1);color:var(--c6)">Beginner+</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Exploratory Data Analysis (EDA) and visualisation are how you discover insights and communicate findings.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">📊</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Matplotlib &amp; Seaborn</div>
+              <div class="topic-desc">Bar charts, scatter plots, histograms, heatmaps, box plots. Subplots, custom styling, annotations. Seaborn for statistical visualisation.</div>
+              <div class="topic-links">
+                <a href="https://matplotlib.org/stable/gallery/index.html" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Matplotlib Gallery</a>
+                <a href="https://seaborn.pydata.org/examples/index.html" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Seaborn Gallery</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">🔍</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Exploratory Data Analysis</div>
+              <div class="topic-desc">Missing values, outliers, correlations, distributions. describe(), info(), value_counts(). Ask the right questions of data.</div>
+              <div class="topic-links">
+                <a href="https://www.kaggle.com/learn/data-visualization" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Kaggle DataViz</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">📈</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Plotly &amp; Interactive Dashboards</div>
+              <div class="topic-desc">Interactive charts with Plotly Express. Build data apps with Streamlit or Dash — shareable web dashboards from Python scripts.</div>
+              <div class="topic-links">
+                <a href="https://plotly.com/python/" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Plotly Python</a>
+                <a href="https://streamlit.io/docs" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Streamlit Docs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header" onclick="togglePhase(this)">
+        <span class="phase-dot" style="background:var(--c6)"></span>
+        <span class="phase-label">Phase 3 — Statistics &amp; BI Tools</span>
+        <span class="phase-level" style="background:rgba(255,209,102,0.1);color:var(--c6)">Intermediate</span>
+        <span class="phase-arrow">▶</span>
+      </div>
+      <div class="phase-body">
+        <p class="phase-intro">Statistics is the language of data science. BI tools make insights accessible to non-technical stakeholders.</p>
+        <div class="topics">
+          <div class="topic">
+            <span class="topic-icon">📐</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Statistics for Data Analysis</div>
+              <div class="topic-desc">Descriptive stats, probability, distributions, hypothesis testing, p-values, correlation vs causation, A/B testing basics.</div>
+              <div class="topic-links">
+                <a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Khan Academy Stats</a>
+                <a href="https://statquest.org/" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">StatQuest</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">📊</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Power BI &amp; Tableau</div>
+              <div class="topic-desc">Business Intelligence tools for creating dashboards without code. Power BI (Microsoft ecosystem), Tableau (industry leader). Both are free to learn.</div>
+              <div class="topic-links">
+                <a href="https://learn.microsoft.com/en-us/training/powerplatform/power-bi" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Power BI Learning</a>
+                <a href="https://www.tableau.com/learn/training" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Tableau Training</a>
+              </div>
+            </div>
+          </div>
+          <div class="topic">
+            <span class="topic-icon">📓</span>
+            <div class="topic-content">
+              <div class="topic-name" style="color:var(--c6)">Jupyter Notebooks &amp; Reporting</div>
+              <div class="topic-desc">Jupyter for exploratory analysis and sharing work. nbconvert, Quarto for publishing reports. Google Colab for cloud notebooks.</div>
+              <div class="topic-links">
+                <a href="https://jupyter.org/documentation" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Jupyter Docs</a>
+                <a href="https://colab.google/" target="_blank" class="topic-link" style="color:var(--c6);border-color:rgba(255,209,102,0.3)">Google Colab</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone-bar">
+    <h4>Milestone Checkpoints</h4>
+    <div class="milestones">
+      <span class="milestone">Complete full EDA on a Kaggle dataset</span>
+      <span class="milestone">Build an interactive Streamlit dashboard</span>
+      <span class="milestone">Solve 30 SQL problems on StrataScratch</span>
+      <span class="milestone">Complete a Kaggle competition</span>
+      <span class="milestone">Create a Power BI or Tableau portfolio report</span>
+    </div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="section-tag" style="color:var(--c6);margin-bottom:12px">📚 KEY RESOURCES</div>
+    <div class="resources-grid">
+      <a href="https://www.kaggle.com/learn" target="_blank" class="resource-card">
+        <div class="resource-type">Free Courses</div>
+        <div class="resource-name" style="color:var(--c6)">Kaggle Learn</div>
+      </a>
+      <a href="https://statquest.org/" target="_blank" class="resource-card">
+        <div class="resource-type">YouTube</div>
+        <div class="resource-name" style="color:var(--c6)">StatQuest with Josh Starmer</div>
+      </a>
+      <a href="https://www.datacamp.com/" target="_blank" class="resource-card">
+        <div class="resource-type">Platform</div>
+        <div class="resource-name" style="color:var(--c6)">DataCamp</div>
+      </a>
+      <a href="https://www.youtube.com/@AlexTheAnalyst" target="_blank" class="resource-card">
+        <div class="resource-type">YouTube</div>
+        <div class="resource-name" style="color:var(--c6)">Alex The Analyst</div>
+      </a>
+      <a href="https://colab.google/" target="_blank" class="resource-card">
+        <div class="resource-type">Free Tool</div>
+        <div class="resource-name" style="color:var(--c6)">Google Colab</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ FOOTER ══════════════════════════════ -->
+<footer>
+  <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:12px;background:linear-gradient(90deg,var(--c1),var(--c4),var(--c5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Tech Mastery Roadmaps</div>
+  <span>6 Independent Playbooks · Beginner to Intermediate · All links are free or offer free tiers</span>
+  <div style="margin-top:16px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+    <a href="#containers" style="color:var(--c1);text-decoration:none;font-size:11px;">Containers</a>
+    <a href="#aws" style="color:var(--c2);text-decoration:none;font-size:11px;">AWS</a>
+    <a href="#cybersec" style="color:var(--c3);text-decoration:none;font-size:11px;">Cybersecurity</a>
+    <a href="#ai" style="color:var(--c4);text-decoration:none;font-size:11px;">AI Automation</a>
+    <a href="#databases" style="color:var(--c5);text-decoration:none;font-size:11px;">Databases</a>
+    <a href="#data" style="color:var(--c6);text-decoration:none;font-size:11px;">Data Analysis</a>
+  </div>
+</footer>
+
+<script>
+  function togglePhase(headerEl) {
+    const phase = headerEl.closest('.phase');
+    const isOpen = phase.classList.contains('open');
+    // Close all phases in same section
+    const section = phase.closest('.phases');
+    section.querySelectorAll('.phase').forEach(p => p.classList.remove('open'));
+    if (!isOpen) phase.classList.add('open');
+  }
+
+  // Intersection observer for subtle entry animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.roadmap-section').forEach(sec => {
+    sec.style.opacity = '0';
+    sec.style.transform = 'translateY(30px)';
+    sec.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(sec);
+  });
+</script>
+</body>
+</html>

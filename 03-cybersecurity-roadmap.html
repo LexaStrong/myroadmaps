@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity & Ethical Hacking Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#080508;--surface:#110a10;--panel:#160d15;--accent:#ff3d71;--warn:#ff8800;--text:#e8d0d8;--muted:#6a3a4a;--border:rgba(255,61,113,0.12); }
+  *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.65;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 40px;border-bottom:1px solid var(--border);background:rgba(8,5,8,0.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(8px);}
+  .topbar-brand{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:0.1em;}
+  .topbar-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);}
+  .hero{padding:72px 40px 60px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 50% 70% at 90% 50%,rgba(255,61,113,0.06) 0%,transparent 70%);}
+  .warn-tag{display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;font-size:10px;color:var(--warn);border:1px solid rgba(255,136,0,0.3);background:rgba(255,136,0,0.06);padding:5px 14px;margin-bottom:22px;letter-spacing:0.1em;text-transform:uppercase;}
+  h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,130px);line-height:0.88;color:#fff;position:relative;z-index:2;letter-spacing:0.02em;}
+  h1 .hl{color:var(--accent);display:block;}
+  .hero-sub{font-family:'Space Mono',monospace;font-size:12px;color:var(--muted);max-width:480px;margin-top:20px;line-height:1.8;position:relative;z-index:2;}
+  .hero-stats{display:flex;gap:0;margin-top:36px;position:relative;z-index:2;}
+  .stat{padding:14px 24px;border:1px solid var(--border);border-right:none;}
+  .stat:last-child{border-right:1px solid var(--border);}
+  .stat-n{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--accent);line-height:1;}
+  .stat-l{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 40px 80px;}
+  .phase{margin-top:40px;border:1px solid var(--border);position:relative;overflow:hidden;}
+  .ph-head{padding:18px 24px;display:flex;align-items:center;gap:14px;background:var(--panel);cursor:pointer;user-select:none;}
+  .ph-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);opacity:0.4;line-height:1;width:40px;flex-shrink:0;}
+  .ph-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;flex:1;color:#fff;}
+  .ph-lvl{font-family:'Space Mono',monospace;font-size:10px;padding:3px 12px;text-transform:uppercase;letter-spacing:0.1em;}
+  .lvl-beg{color:var(--accent);border:1px solid rgba(255,61,113,0.3);background:rgba(255,61,113,0.07);}
+  .lvl-int{color:#ff8899;border:1px solid rgba(255,136,153,0.3);background:rgba(255,136,153,0.07);}
+  .ph-arr{color:var(--muted);font-size:11px;transition:transform 0.2s;}
+  .phase.open .ph-arr{transform:rotate(90deg);}
+  .ph-body{display:none;border-top:1px solid var(--border);padding:24px;}
+  .phase.open .ph-body{display:block;}
+  .ph-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);line-height:1.8;margin-bottom:22px;padding:12px 16px;background:rgba(255,61,113,0.03);border-left:2px solid rgba(255,61,113,0.25);}
+  .topics{display:flex;flex-direction:column;gap:6px;}
+  .topic{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:14px 16px;background:rgba(255,61,113,0.025);border:1px solid transparent;transition:all 0.15s;}
+  .topic:hover{border-color:var(--border);}
+  .t-icon{font-size:14px;}
+  .t-name{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:4px;}
+  .t-desc{font-size:13px;color:#7a4a5a;line-height:1.65;font-weight:300;margin-bottom:8px;}
+  .t-links{display:flex;flex-wrap:wrap;gap:6px;}
+  .t-link{font-family:'Space Mono',monospace;font-size:10px;padding:3px 10px;border:1px solid rgba(255,61,113,0.25);color:var(--accent);text-decoration:none;letter-spacing:0.06em;transition:background 0.15s;}
+  .t-link:hover{background:rgba(255,61,113,0.12);}
+  .legal{margin-top:40px;padding:18px 22px;border:1px solid rgba(255,136,0,0.25);background:rgba(255,136,0,0.04);}
+  .legal-head{font-family:'Space Mono',monospace;font-size:10px;color:var(--warn);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:8px;}
+  .legal-text{font-size:12px;color:#8a6040;line-height:1.7;}
+  .cert-path{margin-top:40px;}
+  .cert-head{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;opacity:0.7;}
+  .cert-flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;}
+  .cert-node{padding:12px 18px;border:1px solid var(--border);background:var(--panel);text-align:center;flex:1;min-width:120px;}
+  .cert-name{font-weight:700;font-size:13px;color:#fff;}
+  .cert-sub{font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;}
+  .cert-arrow{font-size:18px;color:var(--accent);opacity:0.4;padding:0 6px;}
+  .ms-block{margin-top:48px;padding:28px;border:1px solid var(--border);background:var(--panel);}
+  .ms-head{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);letter-spacing:0.05em;margin-bottom:18px;}
+  .ms-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;font-size:13px;}
+  .ms-check{color:var(--accent);font-size:12px;flex-shrink:0;margin-top:2px;}
+  .res-block{margin-top:36px;}
+  .res-head{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;opacity:0.7;}
+  .res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px;}
+  .res-card{padding:14px 16px;background:var(--panel);border:1px solid var(--border);text-decoration:none;display:block;transition:all 0.15s;}
+  .res-card:hover{border-color:rgba(255,61,113,0.35);}
+  .res-type{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.12em;color:var(--muted);margin-bottom:4px;text-transform:uppercase;}
+  .res-name{font-weight:600;font-size:13px;color:var(--accent);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+  .hero>*{animation:fadeUp 0.6s ease both;}
+  .warn-tag{animation-delay:0.05s;}h1{animation-delay:0.15s;}.hero-sub{animation-delay:0.25s;}.hero-stats{animation-delay:0.35s;}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <span class="topbar-brand">// ROADMAP · 03 OF 06</span>
+  <span class="topbar-tag">CYBERSECURITY & ETHICAL HACKING</span>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="warn-tag">⚠ All techniques must be practiced in legal, authorised environments only</div>
+  <h1>Cyber<span class="hl">Security</span></h1>
+  <p class="hero-sub">// Learn to think like an attacker to defend like a pro. From networking fundamentals to exploitation, web app hacking, and blue team defence.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Phases</div></div>
+    <div class="stat"><div class="stat-n">12</div><div class="stat-l">Topics</div></div>
+    <div class="stat"><div class="stat-n">~5</div><div class="stat-l">Months</div></div>
+    <div class="stat"><div class="stat-n">OSCP</div><div class="stat-l">Goal Cert</div></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="phase open">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-num">01</span><span class="ph-title">Foundations: Networking & Linux</span>
+      <span class="ph-lvl lvl-beg">Beginner</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// The hardest part of cybersecurity is that it demands solid foundational knowledge. Do not skip this phase.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🌐</span><div>
+          <div class="t-name">Networking Fundamentals</div>
+          <div class="t-desc">OSI model (all 7 layers), TCP/IP, IP addressing, subnetting (CIDR), DNS, DHCP, HTTP/HTTPS, ARP, ICMP, TCP 3-way handshake. Wireshark for packet analysis.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/introtolan" target="_blank" class="t-link">THM: Intro to LAN</a>
+            <a href="https://tryhackme.com/room/dnsindetail" target="_blank" class="t-link">THM: DNS</a>
+            <a href="https://www.youtube.com/watch?v=IPvYjXCsTg8" target="_blank" class="t-link">Networking Crash Course</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🐧</span><div>
+          <div class="t-name">Linux Command Line & Bash</div>
+          <div class="t-desc">File system, permissions (chmod/chown/SUID), process management, cron, pipes, grep, awk, sed, find, netstat/ss. Essential for working in Kali Linux.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/linuxfundamentalspart1" target="_blank" class="t-link">THM: Linux Fundamentals</a>
+            <a href="https://overthewire.org/wargames/bandit/" target="_blank" class="t-link">OverTheWire: Bandit</a>
+            <a href="https://linuxjourney.com/" target="_blank" class="t-link">Linux Journey</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔐</span><div>
+          <div class="t-name">Core Security Concepts</div>
+          <div class="t-desc">CIA Triad, authentication vs authorisation. Symmetric vs asymmetric encryption. Hashing (MD5, SHA). PKI and digital certificates. Common attack types overview.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/cryptographyintro" target="_blank" class="t-link">THM: Cryptography</a>
+            <a href="https://tryhackme.com/room/principlesofsecurity" target="_blank" class="t-link">THM: Principles of Security</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🖥️</span><div>
+          <div class="t-name">Lab Setup: Kali Linux + VirtualBox</div>
+          <div class="t-desc">Install VirtualBox, Kali Linux VM, and Metasploitable 2 as a target. Configure host-only network. This isolated lab is where every technique is safely practiced.</div>
+          <div class="t-links">
+            <a href="https://www.kali.org/docs/installation/" target="_blank" class="t-link">Kali Install Guide</a>
+            <a href="https://sourceforge.net/projects/metasploitable/" target="_blank" class="t-link">Metasploitable 2</a>
+            <a href="https://tryhackme.com" target="_blank" class="t-link">TryHackMe (browser lab)</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-num">02</span><span class="ph-title">Offensive: Recon to Exploitation</span>
+      <span class="ph-lvl lvl-int">Intermediate</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// The ethical hacking methodology: Recon → Scan → Gain Access → Maintain Access → Report. Lab environments only.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🔍</span><div>
+          <div class="t-name">Reconnaissance & OSINT</div>
+          <div class="t-desc">Passive recon: theHarvester, Maltego, Google dorking, WHOIS, Shodan. Active recon: DNS enumeration with dnsrecon and dig, subdomain discovery.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/passiverecon" target="_blank" class="t-link">THM: Passive Recon</a>
+            <a href="https://osintframework.com/" target="_blank" class="t-link">OSINT Framework</a>
+            <a href="https://www.shodan.io/" target="_blank" class="t-link">Shodan</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">📡</span><div>
+          <div class="t-name">Scanning with Nmap</div>
+          <div class="t-desc">Scan modes (-sS, -sV, -sC, -A, -O), timing templates, output formats. Service and version detection. NSE scripts. Firewall evasion basics. Masscan for speed.</div>
+          <div class="t-links">
+            <a href="https://nmap.org/book/toc.html" target="_blank" class="t-link">Nmap Book (Free)</a>
+            <a href="https://tryhackme.com/room/furthernmap" target="_blank" class="t-link">THM: Further Nmap</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">💥</span><div>
+          <div class="t-name">Exploitation with Metasploit</div>
+          <div class="t-desc">msfconsole workflow: search, use, info, set, run. Staged vs stageless payloads. Meterpreter sessions and post-exploitation modules. Practice on Metasploitable 2.</div>
+          <div class="t-links">
+            <a href="https://docs.metasploit.com/" target="_blank" class="t-link">Metasploit Docs</a>
+            <a href="https://tryhackme.com/room/metasploitintro" target="_blank" class="t-link">THM: Metasploit Intro</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔓</span><div>
+          <div class="t-name">Privilege Escalation</div>
+          <div class="t-desc">Linux: SUID bits, sudo misconfigs, weak permissions, cron jobs, PATH injection. Windows: unquoted service paths, DLL hijacking, token impersonation. GTFOBins and LOLBAS.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/linprivesc" target="_blank" class="t-link">THM: Linux PrivEsc</a>
+            <a href="https://tryhackme.com/room/windows10privesc" target="_blank" class="t-link">THM: Windows PrivEsc</a>
+            <a href="https://gtfobins.github.io/" target="_blank" class="t-link">GTFOBins</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🔑</span><div>
+          <div class="t-name">Password Attacks</div>
+          <div class="t-desc">Hashcat and John the Ripper for cracking hashes (MD5, NTLM, bcrypt). Dictionary, rule-based, and brute-force attacks. Hydra for online services. Rainbow tables.</div>
+          <div class="t-links">
+            <a href="https://hashcat.net/wiki/" target="_blank" class="t-link">Hashcat Wiki</a>
+            <a href="https://tryhackme.com/room/johntheripper0" target="_blank" class="t-link">THM: John the Ripper</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-num">03</span><span class="ph-title">Web Application Hacking</span>
+      <span class="ph-lvl lvl-int">Intermediate</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// Web apps are the largest attack surface in the real world. Learn the OWASP Top 10 by exploiting vulnerable lab apps.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🕵️</span><div>
+          <div class="t-name">Burp Suite</div>
+          <div class="t-desc">Intercepting proxy, Repeater, Intruder, Decoder, Comparer. Manipulate HTTP requests, fuzz parameters, intercept HTTPS. The #1 tool for web pentesting.</div>
+          <div class="t-links">
+            <a href="https://portswigger.net/burp/documentation" target="_blank" class="t-link">Burp Suite Docs</a>
+            <a href="https://tryhackme.com/room/burpsuitebasics" target="_blank" class="t-link">THM: Burp Suite</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">💉</span><div>
+          <div class="t-name">OWASP Top 10</div>
+          <div class="t-desc">SQL Injection (manual + sqlmap), XSS (reflected/stored/DOM), IDOR, CSRF, SSRF, Broken Auth, XXE, Security Misconfigurations, Insecure Deserialization, Components with Known Vulns.</div>
+          <div class="t-links">
+            <a href="https://portswigger.net/web-security" target="_blank" class="t-link">PortSwigger Labs</a>
+            <a href="https://owasp.org/www-project-top-ten/" target="_blank" class="t-link">OWASP Top 10</a>
+            <a href="https://tryhackme.com/room/owasptop10" target="_blank" class="t-link">THM: OWASP Top 10</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🧪</span><div>
+          <div class="t-name">Vulnerable Practice Apps</div>
+          <div class="t-desc">DVWA (Damn Vulnerable Web App), OWASP WebGoat, OWASP Juice Shop. All run locally or in Docker and are intentionally broken for safe practice.</div>
+          <div class="t-links">
+            <a href="https://github.com/digininja/DVWA" target="_blank" class="t-link">DVWA GitHub</a>
+            <a href="https://owasp.org/www-project-juice-shop/" target="_blank" class="t-link">OWASP Juice Shop</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="ph-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <span class="ph-num">04</span><span class="ph-title">Defensive Security & Certifications</span>
+      <span class="ph-lvl lvl-int">Intermediate</span><span class="ph-arr">▶</span>
+    </div>
+    <div class="ph-body">
+      <div class="ph-note">// Blue team skills make you a complete security professional. SIEM, IR, and threat hunting — plus certs employers recognise.</div>
+      <div class="topics">
+        <div class="topic"><span class="t-icon">🛡️</span><div>
+          <div class="t-name">SOC & SIEM Fundamentals</div>
+          <div class="t-desc">Security Operations Center tiers and alert triage workflow. Splunk and ELK Stack for log aggregation and analysis. Writing detection rules. Threat hunting basics.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/splunk101" target="_blank" class="t-link">THM: Splunk 101</a>
+            <a href="https://tryhackme.com/room/investigating-with-elk-101" target="_blank" class="t-link">THM: ELK Stack</a>
+          </div>
+        </div></div>
+        <div class="topic"><span class="t-icon">🚨</span><div>
+          <div class="t-name">Incident Response & Digital Forensics</div>
+          <div class="t-desc">IR lifecycle: Preparation → Identification → Containment → Eradication → Recovery. Memory forensics with Volatility. Disk imaging with FTK Imager. Log analysis for IOCs.</div>
+          <div class="t-links">
+            <a href="https://tryhackme.com/room/introductoryroomdfirmodule" target="_blank" class="t-link">THM: DFIR</a>
+            <a href="https://www.volatilityfoundation.org/" target="_blank" class="t-link">Volatility Foundation</a>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legal">
+    <div class="legal-head">Legal & Ethical Reminder</div>
+    <div class="legal-text" style="font-size:12px;color:#8a6040;line-height:1.7;">Only perform penetration testing on systems you own or have explicit written authorisation to test. Unauthorised access to computer systems is a criminal offence in virtually every jurisdiction. Always use dedicated lab environments: TryHackMe, HackTheBox, local VMs.</div>
+  </div>
+
+  <div class="cert-path" style="margin-top:40px;">
+    <div class="cert-head">// Certification Path</div>
+    <div class="cert-flow">
+      <div class="cert-node"><div class="cert-name">Security+</div><div class="cert-sub" style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px;">Entry Level</div></div>
+      <div class="cert-arrow" style="font-size:18px;color:var(--accent);opacity:0.4;padding:0 6px;">→</div>
+      <div class="cert-node"><div class="cert-name">eJPT</div><div class="cert-sub" style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px;">Practical</div></div>
+      <div class="cert-arrow" style="font-size:18px;color:var(--accent);opacity:0.4;padding:0 6px;">→</div>
+      <div class="cert-node"><div class="cert-name">PNPT / CEH</div><div class="cert-sub" style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px;">Intermediate</div></div>
+      <div class="cert-arrow" style="font-size:18px;color:var(--accent);opacity:0.4;padding:0 6px;">→</div>
+      <div class="cert-node"><div class="cert-name">OSCP</div><div class="cert-sub" style="font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);text-transform:uppercase;margin-top:3px;">Gold Standard</div></div>
+    </div>
+  </div>
+
+  <div class="ms-block">
+    <div class="ms-head">Milestone Targets</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Complete TryHackMe Pre-Security + Jr Penetration Tester paths</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Successfully exploit Metasploitable 2 in local lab</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Complete 20 PortSwigger Web Security Academy labs</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Root your first HackTheBox "Easy" machine</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Pass CompTIA Security+ (SY0-701)</div>
+    <div class="ms-item"><span class="ms-check">▸</span>Complete a full CTF (Capture The Flag) competition</div>
+  </div>
+
+  <div class="res-block">
+    <div class="res-head">// Key Resources</div>
+    <div class="res-grid">
+      <a href="https://tryhackme.com" target="_blank" class="res-card"><div class="res-type">Platform</div><div class="res-name">TryHackMe</div></a>
+      <a href="https://www.hackthebox.com/" target="_blank" class="res-card"><div class="res-type">Platform</div><div class="res-name">HackTheBox</div></a>
+      <a href="https://portswigger.net/web-security" target="_blank" class="res-card"><div class="res-type">Free Labs</div><div class="res-name">PortSwigger Academy</div></a>
+      <a href="https://www.tcm-sec.com/courses/" target="_blank" class="res-card"><div class="res-type">Courses</div><div class="res-name">TCM Security</div></a>
+      <a href="https://www.youtube.com/@NetworkChuck" target="_blank" class="res-card"><div class="res-type">YouTube</div><div class="res-name">NetworkChuck</div></a>
+      <a href="https://www.youtube.com/@_JohnHammond" target="_blank" class="res-card"><div class="res-type">YouTube / CTFs</div><div class="res-name">John Hammond</div></a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS & Cloud Computing Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&family=Inconsolata:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0c07;
+    --surface: #1a1508;
+    --panel: #1f1b0d;
+    --accent: #ff9500;
+    --accent2: #ffb340;
+    --text: #ede5d0;
+    --muted: #7a6840;
+    --border: rgba(255,149,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px; border-bottom: 1px solid var(--border);
+    background: rgba(15,12,7,0.95); position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .topbar-brand { font-family: 'Inconsolata', monospace; font-size: 12px; color: var(--accent); letter-spacing: 0.08em; }
+  .topbar-tag { font-family: 'Inconsolata', monospace; font-size: 11px; color: var(--muted); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 80px 40px 64px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'AWS';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 280px;
+    font-weight: 900;
+    color: rgba(255,149,0,0.03);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-family: 'Inconsolata', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 100px);
+    font-weight: 900;
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 em { color: var(--accent); font-style: italic; }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 500px;
+    margin-top: 20px;
+    font-weight: 300;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    display: flex; gap: 0; margin-top: 40px; position: relative; z-index: 2;
+    border: 1px solid var(--border); display: inline-flex;
+  }
+
+  .meta-cell {
+    padding: 14px 28px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .meta-cell:last-child { border-right: none; }
+  .meta-n { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .meta-l { font-family: 'Inconsolata', monospace; font-size: 10px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+
+  /* ── CONTENT ── */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 40px 80px; }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 52px 0 28px;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-text { font-family: 'Inconsolata', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; }
+
+  /* ── PHASE ── */
+  .phase { margin-bottom: 6px; border: 1px solid var(--border); }
+
+  .phase-head {
+    padding: 18px 24px; display: flex; align-items: center; gap: 14px;
+    background: var(--panel); cursor: pointer; user-select: none;
+  }
+
+  .phase-index {
+    width: 32px; height: 32px; background: rgba(255,149,0,0.08);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    font-family: 'Inconsolata', monospace; font-size: 12px; color: var(--accent); flex-shrink: 0;
+  }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; flex: 1; color: #fff;
+  }
+
+  .phase-lvl {
+    font-family: 'Inconsolata', monospace; font-size: 10px; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 3px 12px; border: 1px solid;
+  }
+  .lvl-a { color: var(--accent); border-color: rgba(255,149,0,0.3); background: rgba(255,149,0,0.06); }
+  .lvl-b { color: var(--accent2); border-color: rgba(255,179,64,0.3); background: rgba(255,179,64,0.06); }
+  .lvl-c { color: #ffcc70; border-color: rgba(255,204,112,0.3); background: rgba(255,204,112,0.06); }
+
+  .ph-arrow { color: var(--muted); font-size: 11px; transition: transform 0.2s; }
+  .phase.open .ph-arrow { transform: rotate(90deg); }
+
+  .phase-body { display: none; border-top: 1px solid var(--border); }
+  .phase.open .phase-body { display: block; }
+
+  .phase-intro-text {
+    padding: 20px 24px 0;
+    font-size: 13px; color: var(--muted); line-height: 1.7; font-weight: 300;
+    font-family: 'Inconsolata', monospace;
+    border-left: 3px solid rgba(255,149,0,0.2); margin: 20px 24px 0;
+  }
+
+  /* services grid — two columns */
+  .services { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+
+  .svc {
+    display: grid; grid-template-columns: auto 1fr; gap: 16px;
+    padding: 14px 18px; background: rgba(255,149,0,0.025);
+    border: 1px solid transparent; transition: all 0.15s;
+  }
+  .svc:hover { border-color: var(--border); }
+
+  .svc-icon { font-size: 18px; }
+
+  .svc-name {
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700; font-size: 14px; color: var(--accent); margin-bottom: 4px;
+  }
+  .svc-desc { font-size: 13px; color: #8a7050; line-height: 1.6; font-weight: 300; margin-bottom: 8px; }
+
+  .svc-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .svc-link {
+    font-family: 'Inconsolata', monospace; font-size: 10px; letter-spacing: 0.08em;
+    padding: 3px 10px; border: 1px solid rgba(255,149,0,0.25); color: var(--accent);
+    text-decoration: none; transition: background 0.15s;
+  }
+  .svc-link:hover { background: rgba(255,149,0,0.1); }
+
+  /* ── MILESTONES ── */
+  .ms-block {
+    margin-top: 52px; padding: 32px; border: 1px solid var(--border);
+    background: var(--panel); position: relative;
+  }
+  .ms-block::before {
+    content: 'Milestone Checkpoints';
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 13px; color: var(--accent); position: absolute;
+    top: -11px; left: 24px; background: var(--panel); padding: 0 8px;
+  }
+  .ms-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 10px; font-size: 13px; color: var(--text); }
+  .ms-row:last-child { margin-bottom: 0; }
+  .ms-num { font-family: 'Inconsolata', monospace; font-size: 10px; color: var(--accent); width: 20px; flex-shrink: 0; margin-top: 3px; }
+
+  /* ── RESOURCES ── */
+  .res-section { margin-top: 40px; }
+  .res-head { font-family: 'Inconsolata', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; opacity: 0.7; }
+  .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  .res-card { padding: 14px 16px; background: var(--panel); border: 1px solid var(--border); text-decoration: none; display: block; transition: all 0.15s; }
+  .res-card:hover { border-color: rgba(255,149,0,0.35); }
+  .res-type { font-family: 'Inconsolata', monospace; font-size: 9px; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+  .res-name { font-weight: 600; font-size: 13px; color: var(--accent); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .hero > * { animation: fadeUp 0.6s ease both; }
+  .eyebrow { animation-delay: 0.05s; } h1 { animation-delay: 0.15s; }
+  .hero-desc { animation-delay: 0.25s; } .hero-meta { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <span class="topbar-brand">// ROADMAP · 02 OF 06</span>
+  <span class="topbar-tag">AWS & CLOUD COMPUTING</span>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Playbook 02 — Cloud Computing</div>
+  <h1>AWS &amp; the<br><em>Cloud</em></h1>
+  <p class="hero-desc">Master Amazon Web Services from scratch — from understanding cloud models to architecting scalable, resilient, cost-optimised systems.</p>
+  <div class="hero-meta">
+    <div class="meta-cell"><div class="meta-n">3</div><div class="meta-l">Phases</div></div>
+    <div class="meta-cell"><div class="meta-n">12</div><div class="meta-l">Services</div></div>
+    <div class="meta-cell"><div class="meta-n">~4</div><div class="meta-l">Months</div></div>
+    <div class="meta-cell"><div class="meta-n">SAA</div><div class="meta-l">Target Cert</div></div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Phase 01 — Cloud Foundations</div><div class="divider-line"></div></div>
+
+  <div class="phase open">
+    <div class="phase-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <div class="phase-index">01</div>
+      <span class="phase-title">Cloud Fundamentals & Setup</span>
+      <span class="phase-lvl lvl-a">Beginner</span>
+      <span class="ph-arrow">▶</span>
+    </div>
+    <div class="phase-body">
+      <p class="phase-intro-text">// Understand what cloud computing is, why it exists, and set up your AWS account with billing alerts. This phase has no prerequisites.</p>
+      <div class="services">
+        <div class="svc">
+          <span class="svc-icon">☁️</span>
+          <div>
+            <div class="svc-name">Cloud Models: IaaS, PaaS, SaaS</div>
+            <div class="svc-desc">Infrastructure, Platform, and Software as a Service. On-premises vs public cloud vs hybrid. CapEx vs OpEx. Cloud deployment models and economics.</div>
+            <div class="svc-links">
+              <a href="https://aws.amazon.com/types-of-cloud-computing/" target="_blank" class="svc-link">AWS Cloud Types</a>
+              <a href="https://www.youtube.com/watch?v=mxT233EdY5c" target="_blank" class="svc-link">Fireship Explainer</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🌍</span>
+          <div>
+            <div class="svc-name">AWS Global Infrastructure</div>
+            <div class="svc-desc">Regions, Availability Zones, Local Zones, Edge Locations, Wavelength Zones. How to choose the right region for latency, compliance, and cost.</div>
+            <div class="svc-links">
+              <a href="https://aws.amazon.com/about-aws/global-infrastructure/" target="_blank" class="svc-link">AWS Global Infra</a>
+              <a href="https://infrastructure.aws/" target="_blank" class="svc-link">Interactive Map</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🆓</span>
+          <div>
+            <div class="svc-name">AWS Free Tier Account Setup</div>
+            <div class="svc-desc">Create your account. Set up billing alerts and budgets FIRST. Explore the console. Understand 12-month free tier vs always-free vs trial offers.</div>
+            <div class="svc-links">
+              <a href="https://aws.amazon.com/free/" target="_blank" class="svc-link">Free Tier Info</a>
+              <a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" class="svc-link">Budget Alerts</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Phase 02 — Core Services</div><div class="divider-line"></div></div>
+
+  <div class="phase">
+    <div class="phase-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <div class="phase-index">02</div>
+      <span class="phase-title">The Essential AWS Services</span>
+      <span class="phase-lvl lvl-b">Beginner+</span>
+      <span class="ph-arrow">▶</span>
+    </div>
+    <div class="phase-body">
+      <p class="phase-intro-text">// The core services used in 90% of AWS architectures. Learn each by actually using them, not just reading about them.</p>
+      <div class="services">
+        <div class="svc">
+          <span class="svc-icon">🖥️</span>
+          <div>
+            <div class="svc-name">EC2 — Elastic Compute Cloud</div>
+            <div class="svc-desc">Launch and manage virtual machines. AMIs, instance types, key pairs, security groups, Elastic IPs, user data scripts. On-demand vs Reserved vs Spot pricing.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/ec2/" target="_blank" class="svc-link">EC2 Docs</a>
+              <a href="https://www.youtube.com/watch?v=iHX-jtKIVNA" target="_blank" class="svc-link">EC2 Tutorial</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">📦</span>
+          <div>
+            <div class="svc-name">S3 — Simple Storage Service</div>
+            <div class="svc-desc">Object storage: buckets, objects, versioning, lifecycle policies, static website hosting. Storage classes (Standard, IA, Glacier). Bucket policies and pre-signed URLs.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/s3/" target="_blank" class="svc-link">S3 Docs</a>
+              <a href="https://aws.amazon.com/s3/getting-started/" target="_blank" class="svc-link">Getting Started</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🔑</span>
+          <div>
+            <div class="svc-name">IAM — Identity & Access Management</div>
+            <div class="svc-desc">Users, groups, roles, and policies. The principle of least privilege. MFA, access keys, service roles. Policy JSON structure. Critical foundation for everything else.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/iam/" target="_blank" class="svc-link">IAM Docs</a>
+              <a href="https://policysim.aws.amazon.com/" target="_blank" class="svc-link">Policy Simulator</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🌐</span>
+          <div>
+            <div class="svc-name">VPC — Virtual Private Cloud</div>
+            <div class="svc-desc">Isolated network in AWS. Subnets (public/private), route tables, internet gateways, NAT gateways. Security groups (stateful) vs NACLs (stateless). VPC peering.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/vpc/" target="_blank" class="svc-link">VPC Docs</a>
+              <a href="https://www.youtube.com/watch?v=fpxDGU2KdkA" target="_blank" class="svc-link">VPC Deep Dive</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">⚡</span>
+          <div>
+            <div class="svc-name">Lambda — Serverless Functions</div>
+            <div class="svc-desc">Run code without managing servers. Event-driven triggers (API Gateway, S3, DynamoDB streams). Execution limits, layers, environment variables, concurrency.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/lambda/" target="_blank" class="svc-link">Lambda Docs</a>
+              <a href="https://www.serverless.com/framework/docs/" target="_blank" class="svc-link">Serverless Framework</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🗄️</span>
+          <div>
+            <div class="svc-name">RDS & DynamoDB</div>
+            <div class="svc-desc">RDS: managed MySQL/PostgreSQL/SQL Server. Multi-AZ, read replicas, automated backups. DynamoDB: NoSQL key-value store. On-demand capacity, GSIs, streams.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/rds/" target="_blank" class="svc-link">RDS Docs</a>
+              <a href="https://docs.aws.amazon.com/dynamodb/" target="_blank" class="svc-link">DynamoDB Docs</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"><div class="divider-line"></div><div class="divider-text">Phase 03 — Architecture & IaC</div><div class="divider-line"></div></div>
+
+  <div class="phase">
+    <div class="phase-head" onclick="this.closest('.phase').classList.toggle('open')">
+      <div class="phase-index">03</div>
+      <span class="phase-title">Cloud Architecture & Automation</span>
+      <span class="phase-lvl lvl-c">Intermediate</span>
+      <span class="ph-arrow">▶</span>
+    </div>
+    <div class="phase-body">
+      <p class="phase-intro-text">// Combine services into resilient architectures. Automate infrastructure with code. Prepare for the Solutions Architect Associate exam.</p>
+      <div class="services">
+        <div class="svc">
+          <span class="svc-icon">⚖️</span>
+          <div>
+            <div class="svc-name">Load Balancing & Auto Scaling</div>
+            <div class="svc-desc">ALB (Layer 7) vs NLB (Layer 4). Target groups, listeners, health checks, routing rules. Auto Scaling Groups: launch templates, scaling policies, lifecycle hooks.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/elasticloadbalancing/" target="_blank" class="svc-link">ELB Docs</a>
+              <a href="https://docs.aws.amazon.com/autoscaling/" target="_blank" class="svc-link">Auto Scaling Docs</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🔧</span>
+          <div>
+            <div class="svc-name">Infrastructure as Code: Terraform & CloudFormation</div>
+            <div class="svc-desc">Define AWS resources as code. CloudFormation (native AWS). Terraform (multi-cloud, community favourite). Modules, state, plan/apply workflow.</div>
+            <div class="svc-links">
+              <a href="https://developer.hashicorp.com/terraform/tutorials/aws-get-started" target="_blank" class="svc-link">Terraform AWS</a>
+              <a href="https://docs.aws.amazon.com/cloudformation/" target="_blank" class="svc-link">CloudFormation</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">📡</span>
+          <div>
+            <div class="svc-name">SQS, SNS & EventBridge</div>
+            <div class="svc-desc">Decouple services with queues (SQS) and pub/sub (SNS). Event-driven architecture with EventBridge. Dead-letter queues, FIFO, fan-out patterns.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/sqs/" target="_blank" class="svc-link">SQS Docs</a>
+              <a href="https://docs.aws.amazon.com/eventbridge/" target="_blank" class="svc-link">EventBridge</a>
+            </div>
+          </div>
+        </div>
+        <div class="svc">
+          <span class="svc-icon">🔍</span>
+          <div>
+            <div class="svc-name">CloudWatch, CloudTrail & Well-Architected</div>
+            <div class="svc-desc">Monitor with CloudWatch Metrics, Logs, Alarms, Dashboards. Audit API calls with CloudTrail. The 6 pillars of the AWS Well-Architected Framework.</div>
+            <div class="svc-links">
+              <a href="https://docs.aws.amazon.com/cloudwatch/" target="_blank" class="svc-link">CloudWatch</a>
+              <a href="https://aws.amazon.com/architecture/well-architected/" target="_blank" class="svc-link">Well-Architected</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MILESTONES -->
+  <div class="ms-block">
+    <div class="ms-row"><span class="ms-num">01.</span> Host a static website on S3 with CloudFront CDN</div>
+    <div class="ms-row"><span class="ms-num">02.</span> Launch an EC2 instance, SSH in, deploy a web app, attach an EIP</div>
+    <div class="ms-row"><span class="ms-num">03.</span> Build a Lambda function behind API Gateway</div>
+    <div class="ms-row"><span class="ms-num">04.</span> Design and deploy a 3-tier VPC (public + private + DB subnets)</div>
+    <div class="ms-row"><span class="ms-num">05.</span> Pass the AWS Certified Cloud Practitioner (CLF-C02)</div>
+    <div class="ms-row"><span class="ms-num">06.</span> Recreate a project using Terraform (Infrastructure as Code)</div>
+    <div class="ms-row"><span class="ms-num">07.</span> Pass the AWS Solutions Architect Associate (SAA-C03)</div>
+  </div>
+
+  <!-- RESOURCES -->
+  <div class="res-section">
+    <div class="res-head">// Key Resources</div>
+    <div class="res-grid">
+      <a href="https://explore.skillbuilder.aws/learn" target="_blank" class="res-card">
+        <div class="res-type">Official — Free</div>
+        <div class="res-name">AWS Skill Builder</div>
+      </a>
+      <a href="https://www.udemy.com/course/aws-certified-solutions-architect-associate-saa-c03/" target="_blank" class="res-card">
+        <div class="res-type">Paid Course</div>
+        <div class="res-name">Stephane Maarek SAA</div>
+      </a>
+      <a href="https://acloudguru.com/" target="_blank" class="res-card">
+        <div class="res-type">Platform</div>
+        <div class="res-name">A Cloud Guru</div>
+      </a>
+      <a href="https://www.exampro.co/" target="_blank" class="res-card">
+        <div class="res-type">Exam Prep</div>
+        <div class="res-name">ExamPro (Free CCP)</div>
+      </a>
+      <a href="https://workshops.aws/" target="_blank" class="res-card">
+        <div class="res-type">Free Hands-on</div>
+        <div class="res-name">AWS Workshops</div>
+      </a>
+      <a href="https://www.youtube.com/@TechWithLucy" target="_blank" class="res-card">
+        <div class="res-type">YouTube</div>
+        <div class="res-name">Tech With Lucy</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
